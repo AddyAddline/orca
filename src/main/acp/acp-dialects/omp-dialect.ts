@@ -8,6 +8,7 @@ import type { AcpModelCommandReply } from './acp-model-command-dialect'
 import { ompAsyncInputSchema, ompToolBackgroundState, ompToolIdleWork } from './omp-idle-work'
 import { readOmpContextReport } from './omp-context-report'
 import { ompFailureNotification, ompPromptFailure } from './omp-rate-limit'
+import { ompToolSubagents } from './omp-subagents'
 import type { AgentSessionCompactionTokens } from '../../../shared/agent-session/conversation-context/agent-session-compaction'
 
 // Read raw result text instead of the repeated command echo in content.
@@ -184,6 +185,7 @@ export const OMP_ACP_DIALECT: AcpDialect = {
   toolName: (update) => (update.name === 'write' && isPlainFilePath(update) ? 'Write' : undefined),
   toolIdleWork: ompToolIdleWork,
   toolBackgroundState: ompToolBackgroundState,
+  toolSubagents: ompToolSubagents,
   promptBusy: (error) => error.code === -32003 && busyDataSchema.safeParse(error.data).success,
   compactionReply,
   compactionReplyTokens,
