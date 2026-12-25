@@ -19,7 +19,7 @@ import type {
   ProviderTimelineJoin,
   ProviderTimelineEvent
 } from '../../native-chat/agent-session-timeline/provider-timeline-event'
-import type { AcpSubagentUpdate } from '../acp-dialects/acp-dialect'
+import type { AcpSubagentUpdate } from '../acp-dialects/acp-subagent-update'
 
 type KnownSubagent = {
   /** Pin replies to the spawning turn. */
@@ -187,6 +187,10 @@ export class AcpSubagents {
         if (!ending) {
           this.recordCall(update.id, early, at)
         }
+      }
+      if (update.tool && !ending) {
+        const { call, name, input } = update.tool
+        this.toolCalled(update.id, call, { name, input }, at)
       }
       if (ending && subagent.ended === undefined) {
         subagent.ended = update.state

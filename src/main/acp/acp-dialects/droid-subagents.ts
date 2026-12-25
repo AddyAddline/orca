@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { AgentJournalToolCallItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
 import type { ToolCallUpdate } from '../generated/acp-protocol.generated'
-import type { AcpSubagentUpdate } from './acp-dialect'
+import type { AcpSubagentUpdate } from './acp-subagent-update'
 
 const taskInputSchema = lazyZodSchema(() =>
   z.looseObject({

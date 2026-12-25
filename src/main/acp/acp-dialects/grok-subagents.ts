@@ -5,7 +5,7 @@ import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { AgentJournalToolCallItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
 import type { NativeChatSubagentState } from '../../../shared/native-chat/native-chat-types'
 import type { ToolCallUpdate } from '../generated/acp-protocol.generated'
-import type { AcpSubagentUpdate } from './acp-dialect'
+import type { AcpSubagentUpdate } from './acp-subagent-update'
 import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
 import { grokTaskResults, isGrokSubagentTask } from './grok-background-tasks'
 

@@ -22,6 +22,7 @@ import type { AcpAgentError } from '../transport/acp-errors'
 import type { AcpProtocolDialect } from '../protocol/acp-session-runtime-options'
 import type { AcpHiddenCommands } from './acp-context-report-dialect'
 import type { AcpSessionSteering } from './acp-steering-dialect'
+import type { AcpSubagentUpdate } from './acp-subagent-update'
 import type { AcpUpdateNormalization } from './acp-update-normalization-dialect'
 import type { AcpAgentTaskKill, AcpBackgroundTaskStop } from './acp-background-task-kill-dialect'
 import type {
@@ -108,27 +109,6 @@ export type AcpIdleWorkChange = {
   open?: readonly string[]
   settled?: readonly string[]
   clearPrefixes?: readonly string[]
-}
-
-/** Omitted fields leave existing subagent state unchanged. */
-export type AcpSubagentUpdate = {
-  id: string
-  state?: NativeChatSubagentState
-  label?: string
-  tokens?: number
-  /** Spawning provider turn. */
-  turn?: string
-  result?: string
-  /** Why a failed subagent failed. */
-  error?: string
-  /** A completed subagent's final message, unlike `result` never posted as a reply row. */
-  reply?: string
-  /** Ambiguous task reports apply only to known subagents. */
-  knownOnly?: true
-  /** The provider started this subagent again; reopens it after an ending. */
-  restart?: true
-  /** The subagent that spawned this one; absent for the main agent's. */
-  ownerId?: string
 }
 
 /** A subagent's own report, relayed on its root session; it never opens or ends the root's turns. */
